@@ -37,3 +37,10 @@ docker build --progress=plain -t osrr/artisense-ai__gn-net-benchmark:demo .
 docker run --rm --name osrr_gnnet -v $PWD/out:/out osrr/artisense-ai__gn-net-benchmark:demo
 ```
 CPU only, ~5 s runtime. No GPU, no ROS.
+
+<!-- osrr-prebuilt-image -->
+- Prebuilt image (instead of building): the fork's GitHub Actions workflow (`.github/workflows/osrr-docker.yml`)
+  builds this Dockerfile on every push to `osrr-replication` and publishes it as a public package (linux/amd64):
+  `docker pull ghcr.io/opensourceroboticsrepos/artisense-ai__gn-net-benchmark:demo`
+  `docker tag ghcr.io/opensourceroboticsrepos/artisense-ai__gn-net-benchmark:demo osrr/artisense-ai__gn-net-benchmark:demo`
+  then use the same `docker run` command as above. The demo itself still runs locally (data/GPU as noted above).
