@@ -4,23 +4,23 @@ year: 2020
 repo: Artisense-ai__GN-Net-Benchmark
 url: https://github.com/Artisense-ai/GN-Net-Benchmark
 commit: af16e46
-paper: GN-Net: The Gauss-Newton Loss for Multi-Weather Relocalization
+paper: "GN-Net: The Gauss-Newton Loss for Multi-Weather Relocalization"
 languages: Python
 ros: none
 upstream_docker: none
 replication_files: CLAUDE.md, Dockerfile, docker/fetch_subset.py, docker/run_demo.py
 base_image: python:3.7-slim-bullseye
-gpu_required: no
+gpu_required: "no"
 data: downloaded 12 files (6.3 MB) extracted by HTTP range requests from gnnet_benchmark_v1.4.zip (44 GB, vision.in.tum.de/gn-net)
 demo: runs upstream example.py headless (cv2.imshow -> PNG) plus GT-depth, DSO-depth and same-weather CARLA pairs with geometric/photometric consistency checks
 run_command: docker build --progress=plain -t osrr/artisense-ai__gn-net-benchmark:demo . && docker run --rm --name osrr_gnnet -v $PWD/out:/out osrr/artisense-ai__gn-net-benchmark:demo
 result: success
-result_detail: example.py pair (ep0/cam0/10 sunny -> ep3/cam4/14 rain): 2000 GT matches, fwd/back reproj median 0.08 px (100% <= 2 px); DSO mode 5117 matches, DSO depth median rel err 4%; same-weather photometric err 4 vs 21 random; visualization saved; RESULT: PASS
+result_detail: "example.py pair (ep0/cam0/10 sunny -> ep3/cam4/14 rain): 2000 GT matches, fwd/back reproj median 0.08 px (100% <= 2 px); DSO mode 5117 matches, DSO depth median rel err 4%; same-weather photometric err 4 vs 21 random; visualization saved; RESULT: PASS"
 fixes: remote partial extraction of the 44 GB zip (remotezip); symlink for example.py's hard-coded /media/lukas path; cv2.imshow/waitKey redirected to files; Python 3.7 for scipy==1.1.0; opencv-python-headless 4.5.5 instead of 4.2 (libgthread missing, apt security mirror 404)
 image_size: 605 MB
 build_minutes: 2
 work_minutes: 20
-date: 2026-12-05
+date: "2026-12-05"
 ---
 
 ## Summary
