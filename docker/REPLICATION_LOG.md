@@ -80,7 +80,8 @@ Match visualization of the upstream example: `/data/ecervera/replication_scratch
 
 ## How to reproduce
 ```
-cd /data/ecervera/OSRR/RAL/2020/repos/Artisense-ai__GN-Net-Benchmark
+git clone -b osrr-replication https://github.com/OpenSourceRoboticsRepos/Artisense-ai__GN-Net-Benchmark.git
+cd Artisense-ai__GN-Net-Benchmark
 docker build --progress=plain -t osrr/artisense-ai__gn-net-benchmark:demo .
 docker run --rm --name osrr_gnnet -v $PWD/out:/out osrr/artisense-ai__gn-net-benchmark:demo
 ```
